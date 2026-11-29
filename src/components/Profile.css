@@ -24,7 +24,7 @@
 	animation-timeline: view(block);
 	animation-range: exit;
 	@container style(--theme: dark) {
-		filter: var(--low-brightness);
+		filter: brightness(0.9);
 	}
 }
 
@@ -48,18 +48,22 @@
 	padding-top: max(var(--margin-top), var(--x-large));
 	padding-bottom: var(--large);
 	margin: 0;
-	overflow: hidden;
 	.profile:has(.profile-art) & {
 		background-image: linear-gradient(transparent, var(--background-color));
-		backdrop-filter: blur(1.5px);
+		backdrop-filter: brightness(1.1) blur(2px);
 		mask-image: linear-gradient(transparent, black var(--3x-large));
 		mask-type: alpha;
 		padding-top: max(var(--margin-top), var(--3x-large));
 		padding-bottom: var(--3x-large);
+		@container style(--theme: dark) {
+			backdrop-filter: blur(2px);
+		}
 	}
 }
 
 .profile-image {
+	position: sticky;
+	top: var(--margin-top);
 	display: block;
 	width: auto;
 	height: auto;
