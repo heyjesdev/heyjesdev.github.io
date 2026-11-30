@@ -5,7 +5,7 @@
 }
 
 :root {
-	color-scheme: light dark;
+	background-color: var(--background-color);
 	-webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -16,20 +16,13 @@ body {
 	margin: 0;
 }
 
-semantic-props[version="3"] {
-	/* Query: */
-	--theme: light;
-
-	@media (prefers-color-scheme: dark) {
-		--theme: dark;
-	}
-
+[semantic-props="3"] {
 	/* Color: */
 	--background-color: var(--magenta-50);
 	--middleground-color: var(--gray-200);
 	--foreground-color: var(--white);
 
-	@container style(--theme: dark) {
+	@media (prefers-color-scheme: dark) {
 		--background-color: var(--gray-950);
 		--middleground-color: var(--gray-800);
 		--foreground-color: var(--black);

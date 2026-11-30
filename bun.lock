@@ -111,7 +111,7 @@
 
     "require-main-filename": ["require-main-filename@2.0.0", "", {}, "sha512-NKN5kMDylKuldxYLSUfrbo5Tuzh4hd+2E8NPPX02mZtn1VuREQToYe/ZdlJy+J3uCpfaiGF05e7B8W0iXbQHmg=="],
 
-    "semantic-props": ["semantic-props@github:heyjesdev/semantic-props#811fca2", {}, "heyjesdev-semantic-props-811fca2", "sha512-ugg2abtYkOVxOHxbC4e7bLSNIMupWmy5GyqsDvRpW69IkkV/32QuAEuMN/BCyW+M9qQh3RV9itjhtQ/7rpIYcg=="],
+    "semantic-props": ["semantic-props@github:heyjesdev/semantic-props#04dd75b", {}, "heyjesdev-semantic-props-04dd75b", "sha512-QJ0+r0K/dS2TjT8LGdpaLGjm0vSzjvYuAI0rS5UEfJyUYNnlBTA6tLiGqtBIVaCCQRGpmCYPQbmSGYBRB6X8jg=="],
 
     "set-blocking": ["set-blocking@2.0.0", "", {}, "sha512-KiKBS8AnWGEyLzofFfmvKwpdPzqiy16LvQfK3yv/fVH7Bj13/wl3JSR1J+rfgRE9q7xUJK4qvgS8raSOeLUehw=="],
 
