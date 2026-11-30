@@ -25,7 +25,7 @@
 	color: var(--low-contrast-color);
 	border-top: 1px var(--line) var(--middleground-color);
 	padding-top: var(--medium);
-	margin-top: var(--small);
+	margin-top: var(--large);
 }
 
 .footer-items-element {

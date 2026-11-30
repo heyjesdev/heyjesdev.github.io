@@ -4,6 +4,7 @@
 	display: flex;
 	flex-flow: column nowrap;
 	justify-content: end;
+	border-bottom: 1px var(--line) var(--middleground-color);
 	overflow: clip;
 	&:has(.profile-art) {
 		min-block-size: min(var(--small-container), 100vh);
@@ -46,15 +47,13 @@
 	gap: var(--medium) var(--x-large);
 	padding: var(--margin-body);
 	padding-top: max(var(--margin-top), var(--x-large));
-	padding-bottom: var(--large);
+	padding-bottom: var(--x-large);
 	margin: 0;
 	.profile:has(.profile-art) & {
 		background-image: linear-gradient(transparent, var(--background-color));
 		backdrop-filter: brightness(1.1) blur(2px);
-		mask-image: linear-gradient(transparent, black var(--3x-large));
+		mask-image: linear-gradient(transparent, black var(--x-large));
 		mask-type: alpha;
-		padding-top: max(var(--margin-top), var(--3x-large));
-		padding-bottom: var(--3x-large);
 		@container style(--theme: dark) {
 			backdrop-filter: blur(2px);
 		}

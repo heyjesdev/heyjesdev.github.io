@@ -3,7 +3,7 @@
 	inline-size: min(var(--3x-large-container), 100%);
 	padding: var(--margin-body);
 	margin-inline: auto;
-	margin-block: var(--x-large) var(--3x-large);
+	margin-block: var(--large) var(--medium);
 	&::details-content {
 		interpolate-size: allow-keywords;
 		transition-property: block-size, content-visibility;
