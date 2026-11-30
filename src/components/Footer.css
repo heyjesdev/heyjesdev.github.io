@@ -6,6 +6,9 @@
 	animation: footer-timeline linear both;
 	animation-timeline: view(block);
 	animation-range: entry;
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
 }
 
 @keyframes footer-timeline {

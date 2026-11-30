@@ -4,10 +4,9 @@
 	display: flex;
 	flex-flow: column nowrap;
 	justify-content: end;
-	border-bottom: 1px var(--line) var(--middleground-color);
 	overflow: clip;
 	&:has(.profile-art) {
-		min-block-size: min(var(--small-container), 100vh);
+		min-height: min(var(--small-container), 100vh);
 	}
 }
 
@@ -20,20 +19,21 @@
 	height: 100%;
 	object-fit: cover;
 	object-position: center;
+	transform-origin: bottom;
 	pointer-events: none;
 	animation: profile-art-timeline linear both;
 	animation-timeline: view(block);
 	animation-range: exit;
-	@container style(--theme: dark) {
-		filter: brightness(0.9);
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
 	}
 }
 
 @keyframes profile-art-timeline {
 	to {
-		object-position: top;
-		filter: var(--medium-blur);
-		opacity: 0;
+		scale: 1.25 0.5;
+		translate: 0 calc(var(--small) * -1);
+		filter: var(--heavy-blur);
 	}
 }
 
@@ -49,14 +49,15 @@
 	padding-top: max(var(--margin-top), var(--x-large));
 	padding-bottom: var(--x-large);
 	margin: 0;
-	.profile:has(.profile-art) & {
-		background-image: linear-gradient(transparent, var(--background-color));
-		backdrop-filter: brightness(1.1) blur(2px);
-		mask-image: linear-gradient(transparent, black var(--x-large));
+	.profile:has(.profile-art) &::before {
+		content: "";
+		position: absolute;
+		z-index: var(--z-bottom);
+		inset: 0;
+		background-color: var(--background-color);
+		backdrop-filter: var(--heavy-blur);
+		mask-image: linear-gradient(transparent, black);
 		mask-type: alpha;
-		@container style(--theme: dark) {
-			backdrop-filter: blur(2px);
-		}
 	}
 }
 
