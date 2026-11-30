@@ -49,15 +49,20 @@
 	padding-top: max(var(--margin-top), var(--x-large));
 	padding-bottom: var(--x-large);
 	margin: 0;
-	.profile:has(.profile-art) &::before {
+	.profile:has(.profile-art) &::before,
+	.profile:has(.profile-art) &::after {
 		content: "";
 		position: absolute;
 		z-index: var(--z-bottom);
 		inset: 0;
-		background-color: var(--background-color);
-		backdrop-filter: var(--heavy-blur);
 		mask-image: linear-gradient(transparent, black);
 		mask-type: alpha;
+	}
+	.profile:has(.profile-art) &::before {
+		backdrop-filter: var(--heavy-blur);
+	}
+	.profile:has(.profile-art) &::after {
+		background-color: var(--background-color);
 	}
 }
 
