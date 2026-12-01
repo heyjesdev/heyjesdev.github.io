@@ -8,6 +8,7 @@
 	overflow: clip;
 	&:has(.profile-art) {
 		min-height: min(var(--small-container), 100vh);
+		border: none;
 	}
 }
 
@@ -22,6 +23,7 @@
 	object-position: center;
 	transform-origin: bottom;
 	pointer-events: none;
+	filter: var(--low-brightness);
 	animation: profile-art-timeline linear both;
 	animation-timeline: view(block);
 	animation-range: exit;
@@ -50,20 +52,24 @@
 	padding-top: max(var(--margin-top), var(--x-large));
 	padding-bottom: var(--x-large);
 	margin: 0;
+	.profile:has(.profile-art) & {
+		padding-bottom: var(--3x-large);
+	}
 	.profile:has(.profile-art) &::before,
 	.profile:has(.profile-art) &::after {
 		content: "";
 		position: absolute;
 		z-index: var(--z-bottom);
 		inset: 0;
-		mask-image: linear-gradient(transparent, black);
-		mask-type: alpha;
+		mask: linear-gradient(transparent, black) alpha;
 	}
 	.profile:has(.profile-art) &::before {
 		backdrop-filter: var(--heavy-blur);
 	}
 	.profile:has(.profile-art) &::after {
-		background-color: var(--background-color);
+		background-image: radial-gradient(closest-side, var(--black), var(--background-color));
+		background-position: center;
+		background-size: 200% 100%;
 	}
 }
 
@@ -82,7 +88,7 @@
 	overflow: hidden;
 	flex: 0 0 auto;
 	.profile:has(.profile-art) & {
-		border-color: var(--high-contrast-color);
+		border-color: var(--white);
 		background-color: transparent;
 	}
 }
@@ -104,8 +110,8 @@
 		transition: none;
 	}
 	.profile:has(.profile-art) & {
-		text-shadow: 0 0 1em var(--background-color);
-		color: var(--high-contrast-color);
+		text-shadow: 0 0 1em var(--black);
+		color: var(--white);
 	}
 }
 
