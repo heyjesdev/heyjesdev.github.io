@@ -61,7 +61,7 @@
 		position: absolute;
 		z-index: var(--z-bottom);
 		inset: 0;
-		mask: linear-gradient(transparent, black) alpha;
+		mask: linear-gradient(transparent 50%, black) alpha;
 	}
 	.profile:has(.profile-art) &::before {
 		backdrop-filter: var(--heavy-blur);
