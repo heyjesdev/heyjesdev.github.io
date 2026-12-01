@@ -4,6 +4,7 @@
 	display: flex;
 	flex-flow: column nowrap;
 	justify-content: end;
+	border-bottom: 1px var(--line) var(--middleground-color);
 	overflow: clip;
 	&:has(.profile-art) {
 		min-height: min(var(--small-container), 100vh);
@@ -81,8 +82,8 @@
 	overflow: hidden;
 	flex: 0 0 auto;
 	.profile:has(.profile-art) & {
-		border: none;
-		background-color: var(--white);
+		border-color: var(--high-contrast-color);
+		background-color: transparent;
 	}
 }
 
@@ -103,7 +104,7 @@
 		transition: none;
 	}
 	.profile:has(.profile-art) & {
-		text-shadow: 0 0 0.5em var(--background-color);
+		text-shadow: 0 0 1em var(--background-color);
 		color: var(--high-contrast-color);
 	}
 }
