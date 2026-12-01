@@ -23,7 +23,6 @@
 	object-position: center;
 	transform-origin: bottom;
 	pointer-events: none;
-	filter: var(--low-brightness);
 	animation: profile-art-timeline linear both;
 	animation-timeline: view(block);
 	animation-range: exit;
