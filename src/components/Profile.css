@@ -51,7 +51,7 @@
 	align-items: center;
 	gap: var(--medium) var(--x-large);
 	padding: var(--margin-body);
-	padding-top: max(var(--margin-top), var(--x-large));
+	padding-top: max(var(--margin-top), var(--3x-large));
 	padding-bottom: var(--x-large);
 	margin: 0;
 }
