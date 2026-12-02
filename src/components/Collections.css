@@ -93,7 +93,6 @@
 		border-color: var(--low-contrast-color);
 	}
 	&:active {
-		border-color: var(--high-contrast-color);
 		background-color: var(--middleground-color);
 	}
 }
