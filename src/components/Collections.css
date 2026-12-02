@@ -100,7 +100,7 @@
 
 @keyframes collections-items-element-timeline {
 	from {
-		transform: translateY(var(--3x-large));
+		transform: translateY(var(--x-large));
 		opacity: var(--medium-opacity);
 	}
 }
