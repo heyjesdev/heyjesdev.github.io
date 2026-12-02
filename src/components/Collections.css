@@ -94,6 +94,7 @@
 	}
 	&:active {
 		border-color: var(--high-contrast-color);
+		background-color: var(--middleground-color);
 	}
 }
 

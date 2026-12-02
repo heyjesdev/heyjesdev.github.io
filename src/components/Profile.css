@@ -33,9 +33,8 @@
 
 @keyframes profile-art-timeline {
 	to {
-		scale: 1.25 0.5;
-		translate: 0 calc(var(--small) * -1);
-		filter: var(--heavy-blur);
+		scale: var(--scale-in);
+		filter: var(--light-blur);
 	}
 }
 
@@ -109,7 +108,7 @@
 		transition: none;
 	}
 	.profile:has(.profile-art) & {
-		text-shadow: 0 0 0.25em var(--black);
+		text-shadow: 0 0 0.25em var(--gray-600), 0 0 0.5em var(--gray-800), 0 0 1em var(--black);
 		color: var(--white);
 	}
 }
