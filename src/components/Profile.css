@@ -4,12 +4,11 @@
 	display: flex;
 	flex-flow: column nowrap;
 	justify-content: end;
+	width: min(var(--x-large-container), 100%);
+	min-height: var(--small-container);
 	border-bottom: 1px var(--line) var(--middleground-color);
+	margin: 0 auto;
 	overflow: clip;
-	&:has(.profile-art) {
-		min-height: min(var(--small-container), 100vh);
-		border: none;
-	}
 }
 
 .profile-art {
@@ -17,12 +16,16 @@
 	z-index: var(--z-bottom);
 	inset: 0;
 	display: block;
-	width: 100%;
+	width: max-content;
 	height: 100%;
-	object-fit: cover;
-	object-position: center;
 	transform-origin: bottom;
 	pointer-events: none;
+	opacity: var(--low-opacity);
+	mask-image:
+	linear-gradient(to bottom, transparent, var(--black), transparent),
+	linear-gradient(to right, transparent, var(--black), transparent);
+	mask-composite: intersect;
+	mask-mode: alpha;
 	animation: profile-art-timeline linear both;
 	animation-timeline: view(block);
 	animation-range: exit;
@@ -35,6 +38,7 @@
 	to {
 		scale: var(--scale-in);
 		filter: var(--light-blur);
+		opacity: 0;
 	}
 }
 
@@ -50,25 +54,6 @@
 	padding-top: max(var(--margin-top), var(--x-large));
 	padding-bottom: var(--x-large);
 	margin: 0;
-	.profile:has(.profile-art) & {
-		padding-bottom: var(--3x-large);
-	}
-	.profile:has(.profile-art) &::before,
-	.profile:has(.profile-art) &::after {
-		content: "";
-		position: absolute;
-		z-index: var(--z-bottom);
-		inset: 0;
-		mask: linear-gradient(transparent 50%, black) alpha;
-	}
-	.profile:has(.profile-art) &::before {
-		backdrop-filter: var(--heavy-blur);
-	}
-	.profile:has(.profile-art) &::after {
-		background-image: radial-gradient(closest-side, var(--black), var(--background-color));
-		background-position: center;
-		background-size: 200% 100%;
-	}
 }
 
 .profile-image {
@@ -86,7 +71,7 @@
 	overflow: hidden;
 	flex: 0 0 auto;
 	.profile:has(.profile-art) & {
-		border-color: var(--white);
+		box-shadow: 0 0 1px var(--high-contrast-color), var(--light-box-shadow);
 		background-color: transparent;
 	}
 }
@@ -108,8 +93,7 @@
 		transition: none;
 	}
 	.profile:has(.profile-art) & {
-		text-shadow: 0 0 2px var(--black), 0 0 0.75em var(--black);
-		color: var(--white);
+		text-shadow: 0 0 1em var(--background-color);
 	}
 }
 
