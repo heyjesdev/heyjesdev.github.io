@@ -108,7 +108,7 @@
 		transition: none;
 	}
 	.profile:has(.profile-art) & {
-		text-shadow: 0 0 0.25em var(--gray-600), 0 0 0.5em var(--gray-800), 0 0 1em var(--black);
+		text-shadow: 0 0 2px var(--black), 0 0 0.75em var(--black);
 		color: var(--white);
 	}
 }
