@@ -5,20 +5,22 @@
 	display: block;
 	padding: var(--margin-body);
 	margin-block: var(--x-large);
-	overflow: auto;
-	filter: var(--light-shadow);
+	overflow: hidden;
 }
 
 .shortcuts-items {
 	display: flex;
 	gap: 1px;
-	inline-size: max-content;
 	min-inline-size: min(var(--x-small-container), 100%);
+	max-inline-size: max-content;
 	border: 1px var(--line) var(--middleground-color);
 	border-radius: var(--large-radius);
+	box-shadow: var(--light-box-shadow);
 	background-color: var(--middleground-color);
 	margin-inline: auto;
-	overflow: hidden;
+	scroll-snap-type: inline mandatory;
+	overscroll-behavior: chain;
+	overflow: auto;
 }
 
 .shortcuts-items-element {
@@ -33,6 +35,7 @@
 	color: var(--low-contrast-color);
 	padding-inline: var(--x-large);
 	padding-block: var(--x-small);
+	scroll-snap-align: center;
 	flex: 1 0 var(--3x-small-container);
 	transition: all var(--normal-time) var(--ease-out);
 	&:is(:hover, :focus, :active) {
