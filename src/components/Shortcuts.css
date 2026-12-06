@@ -11,29 +11,31 @@
 
 .shortcuts-items {
 	display: flex;
-	gap: var(--x-small);
+	gap: 1px;
 	inline-size: max-content;
 	min-inline-size: min(var(--x-small-container), 100%);
+	border: 1px var(--line) var(--middleground-color);
+	border-radius: var(--large-radius);
+	background-color: var(--middleground-color);
 	margin-inline: auto;
+	overflow: hidden;
 }
 
 .shortcuts-items-element {
 	display: block;
 	white-space: nowrap;
+	text-align: center;
 	text-decoration: none;
 	font-size: var(--small-font);
 	font-family: var(--display-family);
 	font-weight: var(--bold-weight);
-	border: 1px var(--line) var(--middleground-color);
-	border-radius: var(--large-radius);
 	background-color: var(--foreground-color);
 	color: var(--low-contrast-color);
-	padding-inline: var(--large);
+	padding-inline: var(--x-large);
 	padding-block: var(--x-small);
-	flex: 1 0 max-content;
+	flex: 1 0 var(--3x-small-container);
 	transition: all var(--normal-time) var(--ease-out);
 	&:is(:hover, :focus, :active) {
-		border-color: var(--low-contrast-color);
 		color: var(--high-contrast-color);
 		transition-duration: 0ms;
 	}
