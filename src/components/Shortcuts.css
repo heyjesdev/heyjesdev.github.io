@@ -5,7 +5,6 @@
 	display: block;
 	padding: var(--margin-body);
 	margin-block: var(--x-large);
-	overflow: hidden;
 }
 
 .shortcuts-items {
